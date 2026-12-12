@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VS19</title>
+<meta name="theme-color" content="#0b0b0b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="VS19">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=JetBrains+Mono:wght@400;700&display=swap">
 <style>
 :root{--bg:#fff;--fg:#111;--r:#e10600;--soft:#f3f3f3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -519,7 +526,8 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 if(a==="igm")r.m+=+b.dataset.v;else if(a==="igz")r.m=0;else if(a==="igc"){if(r.c===t)igUn();else if(r.m<=60){const k=S.h[1].d.indexOf(0);if(k>=0)S.h[1].d[k]=1;r.c=t}}
 save();render()});
 setInterval(()=>{const a=$("#agora"),f=document.activeElement;if(a&&!(f&&/INPUT|TEXTAREA/.test(f.tagName)))a.innerHTML=agoraCard()},30000);
-load();S.cm.show=0;render();navFocus();if(view()==="missao")window.scrollTo(0,document.body.scrollHeight);
+load();S.cm.show=0;render();navFocus();
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));if(view()==="missao")window.scrollTo(0,document.body.scrollHeight);
 $("#fsv").addEventListener("click",()=>{$("#fsv").hidden=true});document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#fsv").hidden=true});
 {const sp=document.getElementById("splash"),out=()=>{if(!sp.isConnected)return;sp.classList.add("fade");setTimeout(()=>sp.remove(),800)};sp.addEventListener("click",out);setTimeout(out,1800)}
 </script>
